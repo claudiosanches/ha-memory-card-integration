@@ -28,7 +28,7 @@ async def async_get_config_entry_diagnostics(
     return {
         **diagnostics,
         "connected": hub.connected,
-        "device": {key: device.get(key) for key in ("name", "model", "sw_version")},
+        "device": {"name": device.name, "model": device.model, "sw_version": device.sw_version},
         "entities": sorted(keys.values()),
         "state": sorted(keys[key] for key in hub.state or {} if key in keys),
     }

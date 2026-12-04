@@ -156,7 +156,7 @@ class MemoryCardHub:
             sw_version=_text(self.device.get("sw_version")),
         )
         if slug := self.entry.data.get(CONF_SLUG):
-            info["configuration_url"] = f"homeassistant://hassio/ingress/{slug}"
+            info.configuration_url = f"homeassistant://hassio/ingress/{slug}"
         return info
 
     def start(self) -> None:
@@ -254,8 +254,8 @@ class MemoryCardHub:
         self.device, descriptions = self._next
         self._next = None
         # Entities added earlier keep the device details they were built with.
-        dr.async_get(self.hass).async_get_or_create(
-            config_entry_id=self.entry.entry_id, **self.device_info
+        dr.async_get(self.hass).async_get_or_create_from_info(
+            config_entry_id=self.entry.entry_id, device_info=self.device_info
         )
         if descriptions == self.descriptions and not always:
             return
